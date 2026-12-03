@@ -25,7 +25,14 @@ for instructions.
 Install using pip
 =================
 
-Install the ROCm-enabled LightGBM library from the AMD-hosted PyPI repository.
+Install the ROCm-enabled LightGBM library using the hash-locked requirements
+file published with the `LightGBM 4.6.0.99 GitHub release
+<https://github.com/AMD-Ecosystem/LightGBM/releases/tag/4.6.0.99>`__. The file pins
+the LightGBM wheel from the AMD-hosted PyPI repository and every public dependency
+to an exact version and SHA-256 hash, so pip installs the same tested set of
+packages on every system.
+
+Choose the requirements file that matches the ROCm version on your system.
 
 .. tab-set::
 
@@ -34,14 +41,16 @@ Install the ROCm-enabled LightGBM library from the AMD-hosted PyPI repository.
 
       .. code-block:: shell
 
-         pip install amd_lightgbm --extra-index-url=https://pypi.amd.com/rocm-7.0.2/simple
+         pip install --require-hashes --index-url https://pypi.org/simple \
+            -r https://github.com/AMD-Ecosystem/LightGBM/releases/download/4.6.0.99/requirements-lightgbm-rocm-7.0.2.txt
 
    .. tab-item:: ROCm 6.4.4
       :sync: rocm6
 
       .. code-block:: shell
 
-         pip install amd_lightgbm --extra-index-url=https://pypi.amd.com/rocm-6.4.4/simple
+         pip install --require-hashes --index-url https://pypi.org/simple \
+            -r https://github.com/AMD-Ecosystem/LightGBM/releases/download/4.6.0.99/requirements-lightgbm-rocm-6.4.4.txt
 
 Verify your installation
 ------------------------
@@ -50,15 +59,15 @@ Use ``pip show`` to verify your installation:
 
 .. code-block:: shell
 
-   pip show -v amd_lightgbm
+   pip show -v lightgbm
 
 .. dropdown:: Example output
 
    .. code-block:: shell-session
 
-      Name: amd_lightgbm
+      Name: lightgbm
       Version: 4.6.0.99
-      Summary: ROCm Port of LightGBM Python-package
+      Summary: LightGBM Python-package
       ... [output truncated]
 
 After installing LightGBM, import and use the library. For example:
