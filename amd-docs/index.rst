@@ -24,10 +24,10 @@ over CPU‑only baselines, especially for finance pipelines rich in categorical
 data.
 
 LightGBM is part of the `AMD ROCm Finance toolkit
-<https://rocm.docs.amd.com/projects/rocm-finance/en/latest/>`__.
+<https://rocm.docs.amd.com/projects/finance/en/latest/>`__.
 
 The ROCm-Finance LightGBM source code is hosted on GitHub at
-`<https://github.com/ROCm/LightGBM/>`__.
+`<https://github.com/AMD-Ecosystem/LightGBM/>`__.
 
 ROCm-Finance LightGBM documentation is organized into the following categories:
 
@@ -46,4 +46,4 @@ ROCm-Finance LightGBM documentation is organized into the following categories:
 
    .. grid-item-card:: Tutorial
 
-      * `Examples (GitHub) <https://github.com/ROCm/rocm-finance/tree/main/examples/lightgbm>`__
+      * `Examples (GitHub) <https://github.com/AMD-Ecosystem/finance/tree/main/examples/lightgbm>`__
