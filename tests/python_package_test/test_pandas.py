@@ -8,7 +8,7 @@ import pytest
 
 import lightgbm as lgb
 
-from .utils import assert_datasets_equal, np_assert_array_equal
+from .utils import BuildInfo, assert_datasets_equal, np_assert_array_equal
 
 pd = pytest.importorskip("pandas")
 
@@ -134,6 +134,8 @@ def test_dataset_construct_fields_fuzzy():
     init_scores = generate_random_pandas_series(num_datapoints=1000, seed=44, generate_nulls=False)
     groups = np.array([300, 400, 50, 250], dtype=np.int32)
     positions = np.random.default_rng(45).integers(0, 10, size=1000, dtype=np.int32)
+    if BuildInfo.has_cuda:
+        positions = None
 
     pandas_dataset = lgb.Dataset(
         df,
@@ -217,6 +219,7 @@ def test_dataset_construct_groups(dtype):
 # ------------------------------------------ POSITION ------------------------------------------- #
 
 
+@pytest.mark.skipif(BuildInfo.has_cuda, reason="Positions in learning to rank is not supported in CUDA version yet")
 @pytest.mark.parametrize("dtype", [np.int32, np.int64])
 def test_dataset_construct_position(dtype):
     data = generate_dummy_pandas_frame()
@@ -229,6 +232,7 @@ def test_dataset_construct_position(dtype):
     np_assert_array_equal(expected, dataset.get_field("position"), strict=True)
 
 
+@pytest.mark.skipif(BuildInfo.has_cuda, reason="Positions in learning to rank is not supported in CUDA version yet")
 @pytest.mark.parametrize("dtype", [np.int32, np.int64])
 def test_dataset_construct_position_with_duplicates_and_out_of_order(dtype):
     data = generate_dummy_pandas_frame()

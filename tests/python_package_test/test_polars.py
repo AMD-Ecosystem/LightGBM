@@ -9,7 +9,7 @@ import pytest
 
 import lightgbm as lgb
 
-from .utils import assert_datasets_equal, np_assert_array_equal
+from .utils import BuildInfo, assert_datasets_equal, np_assert_array_equal
 
 pl = pytest.importorskip("polars")
 
@@ -153,6 +153,8 @@ def test_dataset_construct_fields_fuzzy():
     polars_init_scores = generate_random_polars_series(num_datapoints=1000, seed=44, generate_nulls=False)
     polars_groups = pl.Series("group", [300, 400, 50, 250], dtype=pl.Int32)
     polars_positions = pl.Series("position", np.random.default_rng(45).integers(0, 10, size=1000), dtype=pl.Int32)
+    if BuildInfo.has_cuda:
+        polars_positions = None
 
     polars_dataset = lgb.Dataset(
         polars_frame,
@@ -170,7 +172,7 @@ def test_dataset_construct_fields_fuzzy():
         weight=polars_weights.to_numpy(),
         group=polars_groups.to_numpy(),
         init_score=polars_init_scores.to_numpy(),
-        position=polars_positions.to_numpy(),
+        position=None if polars_positions is None else polars_positions.to_numpy(),
     )
     pandas_dataset.construct()
 
@@ -247,6 +249,7 @@ def test_dataset_construct_groups(polars_type):
 # ------------------------------------------ POSITION ------------------------------------------- #
 
 
+@pytest.mark.skipif(BuildInfo.has_cuda, reason="Positions in learning to rank is not supported in CUDA version yet")
 @pytest.mark.parametrize("polars_type", _INTEGER_TYPES)
 def test_dataset_construct_position(polars_type):
     data = generate_dummy_polars_frame()
@@ -259,6 +262,7 @@ def test_dataset_construct_position(polars_type):
     np_assert_array_equal(expected, dataset.get_field("position"), strict=True)
 
 
+@pytest.mark.skipif(BuildInfo.has_cuda, reason="Positions in learning to rank is not supported in CUDA version yet")
 @pytest.mark.parametrize("polars_type", _INTEGER_TYPES)
 def test_dataset_construct_position_with_duplicates_and_out_of_order(polars_type):
     data = generate_dummy_polars_frame()
