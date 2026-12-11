@@ -194,6 +194,9 @@ endif()
 
 if(USE_ROCM)
     enable_language(HIP)
+    # let find_package(HIP) and find_package(rccl) find the ROCm install the HIP compiler belongs to,
+    # e.g. for pip / build-python.sh builds that don't pass CMAKE_PREFIX_PATH
+    list(APPEND CMAKE_PREFIX_PATH "${CMAKE_HIP_COMPILER_ROCM_ROOT}")
     set(USE_OPENMP ON CACHE BOOL "ROCm requires OpenMP" FORCE)
 endif()
 
@@ -268,7 +271,7 @@ if(USE_CUDA)
 endif()
 
 if(USE_ROCM)
-    find_package(HIP)
+    find_package(HIP REQUIRED)
     include_directories(${HIP_INCLUDE_DIRS})
     set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -D__HIP_PLATFORM_AMD__")
     set(CMAKE_HIP_FLAGS "${CMAKE_HIP_FLAGS} ${OpenMP_CXX_FLAGS} -fPIC -Wall")
@@ -665,7 +668,7 @@ if(USE_CUDA)
 endif()
 
 if(USE_ROCM)
-  find_package(rccl)
+  find_package(rccl REQUIRED)
   target_link_libraries(lightgbm_objs PUBLIC ${RCCL_LIBRARY})
 endif()
 
