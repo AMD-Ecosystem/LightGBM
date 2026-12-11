@@ -144,6 +144,9 @@ void CUDAHistogramConstructor::SubtractHistogramForLeaf(
   global_timer.Start("CUDAHistogramConstructor::ConstructHistogramForLeaf::LaunchSubtractHistogramKernel");
   LaunchSubtractHistogramKernel(cuda_smaller_leaf_splits, cuda_larger_leaf_splits, use_quantized_grad,
                                 parent_num_bits_in_histogram_bins, smaller_num_bits_in_histogram_bins, larger_num_bits_in_histogram_bins);
+  // the fix/subtract kernels run on cuda_stream_, but CUDABestSplitFinder reads these histograms from its own
+  // streams, which don't wait for cuda_stream_
+  SynchronizeCUDADevice(__FILE__, __LINE__);
   global_timer.Stop("CUDAHistogramConstructor::ConstructHistogramForLeaf::LaunchSubtractHistogramKernel");
 }
 
