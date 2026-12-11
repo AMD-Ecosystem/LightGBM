@@ -21,13 +21,14 @@ dependencies = [
     "numpy>=1.21.3",
     "scipy"
 ]
-description = "LightGBM Python-package"
+description = "ROCm Port of LightGBM Python-package"
 license = "MIT"
 license-files = [
     "LICENSE"
 ]
 maintainers = [
-  {name = "Yu Shi", email = "yushi@microsoft.com"}
+  {name = "Yu Shi", email = "yushi@microsoft.com"},
+  {name = "Advanced Micro Devices Inc"}
 ]
 name = "lightgbm"
 readme = "README.rst"
@@ -61,10 +62,9 @@ scikit-learn = [
 ]
 
 [project.urls]
-homepage = "https://github.com/lightgbm-org/LightGBM"
-documentation = "https://lightgbm.readthedocs.io/en/latest/"
-repository = "https://github.com/lightgbm-org/LightGBM.git"
-changelog = "https://github.com/lightgbm-org/LightGBM/releases"
+homepage = "https://github.com/rocm/LightGBM"
+documentation = "https://rocm.docs.amd.com/projects/lightgbm/en/latest/index.html"
+repository = "https://github.com/rocm/LightGBM.git"
 
 # start:build-system
 [build-system]
@@ -85,6 +85,7 @@ wheel.py-api = "py3"
 experimental = false
 strict-config = false
 minimum-version = "build-system.requires"
+wheel.packages = ["lightgbm"]
 
 [tool.scikit-build.cmake]
 version = "CMakeLists.txt"
